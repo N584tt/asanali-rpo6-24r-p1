@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} {% endblock %}
+
+{% block content %}
+ <section class="main-block">
+            <div class="container-fluid">
+                <div class="news-block">
+            <h4>{{ post.title }}</h4>
+            <p class="mb-15">{{ post.created_at|date:"d.m.Y" }}</p>
+            <img src="{{ post.image_url }}" alt="" class="rounded-img">
+            <p class="mb-15">{{ post.content }} </p>
+            <a href="">{{ post.category.name }}</a>
+            </div>
+            <div class="add-block">
+                <h3>Advertising</h3>
+                <div class="add-block-data">
+                    {% for add in adds %}
+                    <div class="add-block_content">
+                        <img src="{{ add.image_url }}" alt="{{ add.title }}">
+                    </div>
+                    {% endfor %}
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+{% endblock %}
+
+
+
+
